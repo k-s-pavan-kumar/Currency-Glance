@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Currency Glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Currency Glance</span>
+    </div>
+    <div class="header-right">
+      <span class="last-updated" id="lastUpdated">—</span>
+      <button class="refresh-btn" id="refreshBtn" title="Refresh rates">↻</button>
+    </div>
+  </header>
+
+  <!-- ── Amount + Base ── -->
+  <div class="amount-section">
+    <label class="section-label">AMOUNT</label>
+    <div class="amount-input-row">
+      <input type="number" id="amountInput" class="amount-input"
+             value="1" min="0" step="any" placeholder="0"/>
+      <div class="base-selector-wrap">
+        <label class="section-label">BASE CURRENCY</label>
+        <select id="baseCurrency" class="base-select"></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toggle chips ── -->
+  <div class="toggle-section">
+    <label class="section-label">SHOW CURRENCIES</label>
+    <div class="currency-toggles" id="currencyToggles"></div>
+  </div>
+
+  <!-- ── Results ── -->
+  <div class="results-section">
+    <label class="section-label">CONVERTED &nbsp;·&nbsp; tap a row to copy value</label>
+    <div class="results-list" id="resultsList">
+      <div class="loading"><span class="spinner"></span>Fetching live rates…</div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    Live rates via Frankfurter &nbsp;·&nbsp; <span id="rateDate"></span>
+  </footer>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
